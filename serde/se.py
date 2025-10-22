@@ -191,9 +191,10 @@ class SeField(Field):
                 raise SerdeError('Field name is None.')
             return self.name
 
-    def __getitem__(self, n) -> 'SeField':
-        typ = type_args(self.type)[n]
-        return SeField(typ, name=None)
+    def __getitem__(self, n) ->'SeField':
+        """TODO: Implement this function"""
+        args = type_args(self.type)
+        return SeField(args[n], None, parent=self)
 
 
 sefields = functools.partial(fields, SeField)
